@@ -45,6 +45,25 @@ Feel free to replace the License with one suited for your project.
 The single root `CMakeLists.txt` defines the library, standalone executable, benchmark and tests.
 During development it is usually convenient to build everything at once (the default).
 
+### Build with xmake
+
+An equivalent `xmake.lua` is provided for the [xmake](https://xmake.io) build system.
+Its options mirror the CMake switches. The sibling `../fractions-cpp` headers must
+be checked out next to this repo.
+
+```bash
+xmake f -m release -y                  # configure
+xmake -y                              # build library, tests, example
+xmake test -v                         # run the doctest suite
+
+# optional targets
+xmake f -m release -y --benchmarks=y  # build every bench/*.cpp
+xmake install -o staging              # install headers, library, CMake package files
+```
+
+`--native=y` enables `-march=native` / `/arch:AVX2` for release builds; it is off
+by default so that artifacts stay portable.
+
 ### Build and run the standalone target
 
 Use the following command to build and run the executable target.
