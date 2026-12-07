@@ -83,8 +83,8 @@ namespace fun {
         /**
          * @brief Bilinear form \f$x^T Q y\f$.
          */
-        [[nodiscard]] constexpr auto bilinear_form(const Mat3& q, const Vec3& x,
-                                                   const Vec3& y) -> Frac {
+        [[nodiscard]] constexpr auto bilinear_form(const Mat3& q, const Vec3& x, const Vec3& y)
+            -> Frac {
             return x[0] * (q[0][0] * y[0] + q[0][1] * y[1] + q[0][2] * y[2])
                    + x[1] * (q[1][0] * y[0] + q[1][1] * y[1] + q[1][2] * y[2])
                    + x[2] * (q[2][0] * y[0] + q[2][1] * y[1] + q[2][2] * y[2]);

@@ -270,8 +270,8 @@ namespace fun {
      * @param[in] ty  Y translation.
      * @return PgPoint
      */
-    inline constexpr auto translate_point(const PgPoint& point, std::int64_t tx,
-                                          std::int64_t ty) -> PgPoint {
+    inline constexpr auto translate_point(const PgPoint& point, std::int64_t tx, std::int64_t ty)
+        -> PgPoint {
         return Transform::translation(tx, ty).apply_point(point);
     }
 
@@ -282,8 +282,8 @@ namespace fun {
      * @param[in] sy  Y scale factor.
      * @return PgPoint
      */
-    inline constexpr auto scale_point(const PgPoint& point, const Frac& sx,
-                                      const Frac& sy) -> PgPoint {
+    inline constexpr auto scale_point(const PgPoint& point, const Frac& sx, const Frac& sy)
+        -> PgPoint {
         return Transform::scaling(sx, sy).apply_point(point);
     }
 

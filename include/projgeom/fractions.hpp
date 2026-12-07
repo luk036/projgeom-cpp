@@ -715,8 +715,8 @@ namespace fun {
          * @param[in] frac
          * @return Stream&
          */
-        template <typename Stream>
-        friend auto operator<<(Stream& os, const Fraction& frac) -> Stream& {
+        template <typename Stream> friend auto operator<<(Stream& os, const Fraction& frac)
+            -> Stream& {
             os << "(" << frac.num() << "/" << frac.den() << ")";
             return os;
         }
