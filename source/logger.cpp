@@ -40,7 +40,13 @@ namespace projgeom {
         // One-time initialization of file logger
         static const auto logger = make_file_logger();
 
-        spdlog::info("ProjGeom message: {}", message);
+        // Format eagerly and log the result as a plain message. Passing a format
+        // string to spdlog's templated API makes it convert fmt::format_string to
+        // a string view via a deprecated implicit conversion in fmt >= 12.2, which
+        // trips -Werror on toolchains that provide a newer system fmt than the
+        // one spdlog was tested against.
+        spdlog::default_logger_raw()->log(spdlog::level::info,
+                                          fmt::format("ProjGeom message: {}", message));
     }
 
 }  // namespace projgeom
